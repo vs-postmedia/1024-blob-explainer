@@ -7,7 +7,8 @@
     import css from './css/main.css';
 
     // IMAGES
-    import gfx from '/img/map.jpg';
+    import mhw from '/images/mhw.jpg';
+    import normal from '/images/normal.jpg';
 
     // SET CHART HEIGH & URL HERE...
     const chartId01 = '5258140';
@@ -19,33 +20,26 @@
 
 <!-- MARKUP -->
 <header>
-    <h1>HED</h1>
-    <p class="subhead">TK TK TK</p>
+    <h1>MARINE HEATWAVES, EXPLAINED</h1>
+    <p class="subhead">A marine heatwave is a period of unusually high ocean temperatures defined by its length and intensity.</p>
 </header>
 
 <!-- SIDE-BY-SIDE -->
 <div class="graphic-container">
-    <iframe src='https://flo.uri.sh/visualisation/{chartId01}/embed' title='Interactive or visual content' frameborder='0' scrolling='no' style='width:100%;height:{chartHeight};' sandbox='allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'></iframe>
-    <iframe src='https://flo.uri.sh/visualisation/{chartId02}/embed' title='Interactive or visual content' frameborder='0' scrolling='no' style='width:100%;height:{chartHeight};' sandbox='allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'></iframe>
+    <div class="img-div">
+        <p>Strong winds and cloud cover limit heating from the sun, allowing for more evaporation. This makes it easier for <span class="bold blue-05">cooler deep water</span> to mix with warmer surface water, keeping temperatures even.</p>
+        <img src={normal} alt="data visualization"/>
+    </div>
+        <div class="img-div">
+            <p>The sun heats a <span class="bold red-02">thin top layer</span> of sea water more easily due to weak winds, less cloud cover and less evaporation. This limits the mixing of <span class="bold blue-05">cooler deep water</span> with <span class="bold orange-05">warmer water</span> closer to the surface.</p>
+        <img src={mhw} alt="data visualization"/>
+    </div>
 </div>
-
-<!-- FULL WIDTH -->
-<div class="graphic-container full-width">
-    <iframe src='https://flo.uri.sh/visualisation/{fullWidthId}/embed' title='Interactive or visual content' frameborder='0' scrolling='no' style='width:100%;height:{fullWidthHeight};' sandbox='allow-same-origin allow-forms allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation'></iframe>
-</div>
-
-<!-- IMAGES -->
- <div class="image-container">
-    <img src={gfx} alt="data visualization"/>
- </div>
 
 <footer>
     <p class="source">Source:
-        <a href="https://www.vancouversun.com/" target="_blank">tk</a>,
-        <a href="https://www.openstreetmap.org/" target="_blank">tk</a>
+        <a href="https://climateadapt.ucsd.edu/faq-californias-marine-heatwaves/" target="_blank">Center for Climate Change Impacts and Adaptation</a>
     </p>
-    <!-- flourish logo -->
-    <div style='width:100%!;margin-top:4px!important;text-align:right!important;'><a class='flourish-credit' href='https://public.flourish.studio/visualisation/3706064/?utm_source=embed&utm_campaign=visualisation/3706064' target='_top' style='text-decoration:none!important'><img alt='Made with Flourish' src='https://public.flourish.studio/resources/made_with_flourish.svg' style='width:105px!important;height:16px!important;border:none!important;margin:0!important;'> </a></div>
 </footer>
 
 <!-- CSS -->
@@ -54,20 +48,17 @@
     section {
         position: relative;
     }
-    .sticky { 
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 1.5rem;
-        position: sticky;
-        top: 5vh;
-        z-index: 1;
+    header .subhead {
+        font-family: 'Shift-Book' !important;
+        font-size: 1.2rem;
     }
-    .chart .no-pointer {
-        pointer-events: none;
+    .blue-05 {
+        color: var(--blue05);
     }
-    .steps {
-        margin-top: -100%;
-        position: relative;
-        z-index: 2;
+    .red-02 {
+        color: var(--red02);
+    }
+    .orange-05 {
+        color: var(--orange05);
     }
 </style>
